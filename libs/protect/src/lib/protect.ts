@@ -35,19 +35,17 @@ export class Protect extends CookieService {
       );
     }
 
-    const { id, branch, timezone, deviceId, role } = jwt.verify(
+    const { id, timezone, deviceId, role } = jwt.verify(
       cookie,
       String(process.env.ACCESS_TOKEN),
     ) as {
       id: string;
-      branch: string;
       timezone: string;
       deviceId: string;
       role: Role[];
     };
 
     req.userId = id;
-    req.branch = branch;
     req.timezone = timezone;
     req.accessToken = cookie;
     req.deviceId = deviceId;
@@ -83,6 +81,12 @@ export class Protect extends CookieService {
 
     req.self = user as unknown as IUser;
     req.displayName = `${req.self.profile.givenName} ${req.self.profile.familyName}`;
+    req.actor = {
+      id: req.userId,
+      name: req.displayName,
+      role: req.role,
+      at: new Date(),
+    };
 
     next();
   };
@@ -101,27 +105,6 @@ export class Protect extends CookieService {
 
       next();
     };
-  };
-
-  public requireBranch: RequestHandler = (
-    req: Request,
-    res: Response,
-    next: NextFunction,
-  ): void => {
-    if (!req.branch) {
-      return next(
-        createError(
-          StatusCodes.FORBIDDEN,
-          'No branch is selected for this session.',
-        ),
-      );
-    }
-
-    if (!/^[0-9a-fA-F]{24}$/.test(req.branch)) {
-      return next(createError(StatusCodes.BAD_REQUEST, 'Invalid branch id.'));
-    }
-
-    next();
   };
 
   public validateTimezone: RequestHandler = (

@@ -61,7 +61,6 @@ export interface IUser {
   auth?: IAuth;
   otp?: IOtp;
   role: Role[];
-  branch?: Types.ObjectId;
   isActive: boolean;
   isVerified: boolean;
   expireAt?: Date;

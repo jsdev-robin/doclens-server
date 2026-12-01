@@ -5,9 +5,14 @@ declare global {
     interface Request {
       self: IUser;
       userId: string;
-      displayName?: string;
-      role?: Role[];
-      branch?: Types.ObjectId;
+      displayName: string;
+      role: Role[];
+      actor: {
+        id: string;
+        name: string;
+        role: Role[];
+        at: Date;
+      };
       remember?: boolean;
       accessToken: string;
       timezone: string;
