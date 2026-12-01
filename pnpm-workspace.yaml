@@ -1,0 +1,7 @@
+packages:
+  - 'apps/*'
+  - 'libs/configs'
+  - 'libs/constants'
+  - 'libs/emails'
+  - 'libs/protect'
+  - 'libs/types'

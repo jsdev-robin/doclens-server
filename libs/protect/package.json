@@ -1,0 +1,30 @@
+{
+  "name": "@server/protect",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "@server/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@server/types": "workspace:*",
+    "http-errors": "^2.0.1",
+    "http-status-codes": "^2.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "node-encryptor": "^1.1.0",
+    "redis": "^6.3.1",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/http-errors": "^2.0.5",
+    "@types/jsonwebtoken": "^9.0.10"
+  }
+}

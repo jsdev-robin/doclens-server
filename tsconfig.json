@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/core-e2e"
+    },
+    {
+      "path": "./apps/core"
+    },
+    {
+      "path": "./libs/configs"
+    },
+    {
+      "path": "./libs/constants"
+    },
+    {
+      "path": "./libs/emails"
+    },
+    {
+      "path": "./libs/protect"
+    },
+    {
+      "path": "./libs/types"
+    }
+  ]
+}

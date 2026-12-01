@@ -1,0 +1,25 @@
+{
+  "name": "@server/core-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@server/core"
+    ],
+    "targets": {
+      "e2e": {
+        "command": "jest --passWithNoTests",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "dependsOn": [
+          "@server/core:build",
+          "@server/core:serve"
+        ],
+        "options": {
+          "cwd": "apps/core-e2e"
+        }
+      }
+    }
+  }
+}

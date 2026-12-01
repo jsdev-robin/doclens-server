@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light only" />
+    <title>Purchase Order #<%= data.orderId %></title>
+    <style type="text/css">
+      html,
+      body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+      table,
+      td {
+        border-collapse: collapse;
+      }
+      * {
+        -webkit-text-size-adjust: 100%;
+      }
+      @media only screen and (max-width: 600px) {
+        .container {
+          width: 100% !important;
+        }
+        .px {
+          padding-left: 22px !important;
+          padding-right: 22px !important;
+        }
+        .stack {
+          display: block !important;
+          width: 100% !important;
+          padding: 0 0 14px 0 !important;
+          text-align: left !important;
+        }
+        .hide-m {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #efe9df">
+    <div
+      style="
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        font-size: 1px;
+        line-height: 1px;
+      "
+    >
+      Purchase order #<%= data.orderId %> &middot; Total BDT <%= data.total %>
+      &middot; Delivery <%= data.expectedAt %>
+    </div>
+
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+      style="background-color: #efe9df"
+    >
+      <tr>
+        <td align="center" style="padding: 32px 12px 40px">
+          <table
+            role="presentation"
+            class="container"
+            width="560"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+            style="
+              width: 560px;
+              max-width: 560px;
+              background-color: #fbf8f3;
+            "
+          >
+            <tr>
+              <td
+                class="px"
+                align="center"
+                bgcolor="#14110f"
+                style="
+                  background-color: #14110f;
+                  padding: 40px 40px 36px;
+                  border-bottom: 3px solid #b8975a;
+                "
+              >
+                <div
+                  style="
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 11px;
+                    line-height: 16px;
+                    letter-spacing: 5px;
+                    text-transform: uppercase;
+                    color: #b8975a;
+                  "
+                >
+                  Purchase Order
+                </div>
+                <div
+                  style="
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 34px;
+                    line-height: 42px;
+                    letter-spacing: 6px;
+                    text-transform: uppercase;
+                    color: #f5efe3;
+                    padding-top: 14px;
+                  "
+                >
+                  Devmun
+                </div>
+                <div
+                  style="
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 14px;
+                    line-height: 20px;
+                    font-style: italic;
+                    color: #a89d8b;
+                    padding-top: 14px;
+                  "
+                >
+                  No. <%= data.orderId %> &nbsp;&middot;&nbsp;
+                  <%= data.orderAt %>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px" style="padding: 36px 40px 0">
+                <div
+                  style="
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 20px;
+                    line-height: 28px;
+                    color: #14110f;
+                  "
+                >
+                  Dear <%= data.user.name %>,
+                </div>
+                <div
+                  style="
+                    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                    font-size: 14px;
+                    line-height: 24px;
+                    color: #5b534a;
+                    padding-top: 10px;
+                  "
+                >
+                  Please find our order below. Kindly confirm the items and
+                  delivery schedule by replying to this email.
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px" style="padding: 28px 40px 0">
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                  style="
+                    border-top: 1px solid #d9cfbd;
+                    border-bottom: 1px solid #d9cfbd;
+                  "
+                >
+                  <tr>
+                    <td
+                      class="stack"
+                      width="33%"
+                      valign="top"
+                      style="padding: 16px 8px 16px 0"
+                    >
+                      <div
+                        style="
+                          font-family: 'Helvetica Neue', Helvetica, Arial,
+                            sans-serif;
+                          font-size: 10px;
+                          line-height: 14px;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: #9a8a6c;
+                        "
+                      >
+                        Delivery
+                      </div>
+                      <div
+                        style="
+                          font-family: Georgia, 'Times New Roman', serif;
+                          font-size: 15px;
+                          line-height: 22px;
+                          color: #14110f;
+                          padding-top: 4px;
+                        "
+                      >
+                        <%= data.expectedAt %>
+                      </div>
+                    </td>
+                    <td
+                      class="stack"
+                      width="34%"
+                      valign="top"
+                      style="padding: 16px 8px"
+                    >
+                      <div
+                        style="
+                          font-family: 'Helvetica Neue', Helvetica, Arial,
+                            sans-serif;
+                          font-size: 10px;
+                          line-height: 14px;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: #9a8a6c;
+                        "
+                      >
+                        Window
+                      </div>
+                      <div
+                        style="
+                          font-family: Georgia, 'Times New Roman', serif;
+                          font-size: 15px;
+                          line-height: 22px;
+                          color: #14110f;
+                          padding-top: 4px;
+                        "
+                      >
+                        <%= data.deliveryWindow %>
+                      </div>
+                    </td>
+                    <td
+                      class="stack"
+                      width="33%"
+                      valign="top"
+                      style="padding: 16px 0 16px 8px"
+                    >
+                      <div
+                        style="
+                          font-family: 'Helvetica Neue', Helvetica, Arial,
+                            sans-serif;
+                          font-size: 10px;
+                          line-height: 14px;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: #9a8a6c;
+                        "
+                      >
+                        Payment
+                      </div>
+                      <div
+                        style="
+                          font-family: Georgia, 'Times New Roman', serif;
+                          font-size: 15px;
+                          line-height: 22px;
+                          color: #14110f;
+                          padding-top: 4px;
+                          text-transform: capitalize;
+                        "
+                      >
+                        <%= data.paymentTerm %>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px" style="padding: 28px 40px 0">
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                >
+                  <tr>
+                    <td
+                      style="
+                        padding: 0 0 10px;
+                        border-bottom: 1px solid #14110f;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 10px;
+                        line-height: 14px;
+                        letter-spacing: 2px;
+                        text-transform: uppercase;
+                        color: #9a8a6c;
+                      "
+                    >
+                      Item
+                    </td>
+                    <td
+                      align="right"
+                      style="
+                        padding: 0 0 10px 10px;
+                        border-bottom: 1px solid #14110f;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 10px;
+                        line-height: 14px;
+                        letter-spacing: 2px;
+                        text-transform: uppercase;
+                        color: #9a8a6c;
+                      "
+                    >
+                      Qty
+                    </td>
+                    <td
+                      class="hide-m"
+                      align="right"
+                      style="
+                        padding: 0 0 10px 10px;
+                        border-bottom: 1px solid #14110f;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 10px;
+                        line-height: 14px;
+                        letter-spacing: 2px;
+                        text-transform: uppercase;
+                        color: #9a8a6c;
+                      "
+                    >
+                      Price (BDT)
+                    </td>
+                    <td
+                      align="right"
+                      style="
+                        padding: 0 0 10px 10px;
+                        border-bottom: 1px solid #14110f;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 10px;
+                        line-height: 14px;
+                        letter-spacing: 2px;
+                        text-transform: uppercase;
+                        color: #9a8a6c;
+                      "
+                    >
+                      Amount (BDT)
+                    </td>
+                  </tr>
+                  <% data.items.forEach(function (item) { %>
+                  <tr>
+                    <td
+                      valign="top"
+                      style="
+                        padding: 14px 0;
+                        border-bottom: 1px solid #e6dccb;
+                        font-family: Georgia, 'Times New Roman', serif;
+                        font-size: 16px;
+                        line-height: 22px;
+                        color: #14110f;
+                      "
+                    >
+                      <%= item.name %>
+                    </td>
+                    <td
+                      align="right"
+                      valign="top"
+                      style="
+                        padding: 14px 0 14px 10px;
+                        border-bottom: 1px solid #e6dccb;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 13px;
+                        line-height: 22px;
+                        color: #5b534a;
+                        white-space: nowrap;
+                      "
+                    >
+                      <%= item.quantity %> <%= item.unit %>
+                    </td>
+                    <td
+                      class="hide-m"
+                      align="right"
+                      valign="top"
+                      style="
+                        padding: 14px 0 14px 10px;
+                        border-bottom: 1px solid #e6dccb;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 13px;
+                        line-height: 22px;
+                        color: #5b534a;
+                        white-space: nowrap;
+                      "
+                    >
+                      <%= item.unitPrice %>
+                    </td>
+                    <td
+                      align="right"
+                      valign="top"
+                      style="
+                        padding: 14px 0 14px 10px;
+                        border-bottom: 1px solid #e6dccb;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 13px;
+                        line-height: 22px;
+                        font-weight: 700;
+                        color: #14110f;
+                        white-space: nowrap;
+                      "
+                    >
+                      <%= item.total %>
+                    </td>
+                  </tr>
+                  <% }); %>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px" style="padding: 16px 40px 0">
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                >
+                  <tr>
+                    <td
+                      align="right"
+                      style="
+                        padding: 3px 0;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 13px;
+                        line-height: 20px;
+                        color: #7a7066;
+                      "
+                    >
+                      Subtotal
+                    </td>
+                    <td
+                      align="right"
+                      width="140"
+                      style="
+                        padding: 3px 0;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 13px;
+                        line-height: 20px;
+                        color: #14110f;
+                        white-space: nowrap;
+                      "
+                    >
+                      BDT <%= data.subtotal %>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      align="right"
+                      style="
+                        padding: 3px 0;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 13px;
+                        line-height: 20px;
+                        color: #7a7066;
+                      "
+                    >
+                      Tax
+                    </td>
+                    <td
+                      align="right"
+                      width="140"
+                      style="
+                        padding: 3px 0;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 13px;
+                        line-height: 20px;
+                        color: #14110f;
+                        white-space: nowrap;
+                      "
+                    >
+                      BDT <%= data.tax %>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px" style="padding: 14px 40px 0">
+                <table
+                  role="presentation"
+                  width="100%"
+                  cellpadding="0"
+                  cellspacing="0"
+                  border="0"
+                  bgcolor="#14110f"
+                  style="background-color: #14110f"
+                >
+                  <tr>
+                    <td
+                      style="
+                        padding: 18px 22px;
+                        border-left: 3px solid #b8975a;
+                        font-family: 'Helvetica Neue', Helvetica, Arial,
+                          sans-serif;
+                        font-size: 11px;
+                        line-height: 16px;
+                        letter-spacing: 3px;
+                        text-transform: uppercase;
+                        color: #b8975a;
+                      "
+                    >
+                      Total
+                    </td>
+                    <td
+                      align="right"
+                      style="
+                        padding: 18px 22px;
+                        font-family: Georgia, 'Times New Roman', serif;
+                        font-size: 26px;
+                        line-height: 32px;
+                        color: #f5efe3;
+                        white-space: nowrap;
+                      "
+                    >
+                      BDT <%= data.total %>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px" style="padding: 24px 40px 0">
+                <% if (data.note) { %>
+                <div style="border-left: 2px solid #b8975a; padding: 2px 0 2px 16px">
+                  <div
+                    style="
+                      font-family: 'Helvetica Neue', Helvetica, Arial,
+                        sans-serif;
+                      font-size: 10px;
+                      line-height: 14px;
+                      letter-spacing: 2px;
+                      text-transform: uppercase;
+                      color: #9a8a6c;
+                    "
+                  >
+                    Note
+                  </div>
+                  <div
+                    style="
+                      font-family: Georgia, 'Times New Roman', serif;
+                      font-size: 15px;
+                      line-height: 23px;
+                      font-style: italic;
+                      color: #3a342d;
+                      padding-top: 4px;
+                    "
+                  >
+                    <%= data.note %>
+                  </div>
+                </div>
+                <% } %>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="px" align="center" style="padding: 36px 40px 32px">
+                <div
+                  style="
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 15px;
+                    line-height: 24px;
+                    font-style: italic;
+                    color: #5b534a;
+                  "
+                >
+                  With appreciation,
+                </div>
+                <div
+                  style="
+                    font-family: Georgia, 'Times New Roman', serif;
+                    font-size: 13px;
+                    line-height: 20px;
+                    letter-spacing: 3px;
+                    text-transform: uppercase;
+                    color: #14110f;
+                    padding-top: 4px;
+                  "
+                >
+                  Devmun Procurement
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                class="px"
+                align="center"
+                bgcolor="#14110f"
+                style="background-color: #14110f; padding: 22px 40px"
+              >
+                <div
+                  style="
+                    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                    font-size: 11px;
+                    line-height: 18px;
+                    color: #8f8576;
+                  "
+                >
+                  Devmun &middot; Kewarjani, Manikganj-1800, Dhaka, Bangladesh
+                </div>
+                <div
+                  style="
+                    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                    font-size: 11px;
+                    line-height: 18px;
+                    color: #8f8576;
+                  "
+                >
+                  Sent to <%= data.user.email %> &middot; &copy;
+                  <%= new Date().getFullYear() %> Devmun
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
